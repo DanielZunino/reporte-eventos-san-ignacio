@@ -838,6 +838,7 @@ function entrar(){
   $('loginMsg').textContent='Validando...';
   google.script.run.withSuccessHandler(function(r){
     if($('recordar').checked)ls('cred_eventos',JSON.stringify({u:u,c:c}));else ls('cred_eventos',null);
+    try{if(window.IntegraAuth)IntegraAuth.vincular(u,c)}catch(e){}
     arrancar(r);
   }).withFailureHandler(function(e){$('loginMsg').textContent=e.message}).login(u,c);
 }
@@ -2236,5 +2237,13 @@ function pintarPanel(){
 </script>
 <script>(function(){function pon(L){document.querySelectorAll('[data-lg]').forEach(function(i){var s=L&&L[i.getAttribute('data-lg')];if(s)i.src=s;else i.style.display='none'})}
 try{google.script.run.withSuccessHandler(pon).withFailureHandler(function(){pon(null)}).logos()}catch(e){pon(null)}})();</script>
+<script src="integra-auth.js?v=2"></script>
+<script>
+(function(){
+  IntegraAuth.init({sistema:'reporte-eventos-san-ignacio',grupo:'reporte-san-ignacio',empresa:'Grupo San Ignacio',microsoft:false,
+    alIngresar:function(u,c){$('usuario').value=u;$('clave').value=c;entrar();return true;}});
+  var l=document.getElementById('login');if(l)IntegraAuth.montar(l.querySelector('.in'));
+})();
+</script>
 </body>
 </html>
